@@ -1,0 +1,501 @@
+@import "tailwindcss";
+
+:root {
+  --canvas: #070b14;
+  --surface: #0b1120;
+  --surface-raised: #10182b;
+  --surface-elevated: #162238;
+  --ink: #f8fafc;
+  --ink-soft: #cbd5e1;
+  --ink-muted: #94a3b8;
+  --accent: #10b981;
+  --accent-bright: #34d399;
+  --gold: #f59e0b;
+  --gold-soft: #fbbf24;
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.16);
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-muted: var(--ink-muted);
+  --color-accent: var(--accent);
+  --color-accent-bright: var(--accent-bright);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --font-sans: var(--font-jakarta), "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: var(--font-ibm-mono), "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--canvas);
+  color: var(--ink);
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: rgba(16, 185, 129, 0.28);
+  color: #f8fafc;
+}
+
+/* Subtle custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--canvas);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(16, 185, 129, 0.55);
+}
+
+/* Editorial dual-layer nav link vertical text roll */
+.nav-roll {
+  position: relative;
+  display: inline-flex;
+  overflow: hidden;
+  line-height: 1.25;
+}
+
+.nav-roll > span {
+  display: block;
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-roll > span:last-child {
+  position: absolute;
+  inset-inline-start: 0;
+  top: 100%;
+  color: var(--accent-bright);
+}
+
+.nav-roll:hover > span:first-child,
+.nav-roll:focus-visible > span:first-child {
+  transform: translateY(-100%);
+}
+
+.nav-roll:hover > span:last-child,
+.nav-roll:focus-visible > span:last-child {
+  transform: translateY(-100%);
+}
+
+/* Tabular numerals for quantitative metrics */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ------------------------------------------------------------------ */
+/* Custom cursor (mouse devices only; enabled by custom-cursor.tsx)    */
+/* ------------------------------------------------------------------ */
+.has-custom-cursor,
+.has-custom-cursor * {
+  cursor: none !important;
+}
+
+.has-custom-cursor input,
+.has-custom-cursor textarea,
+.has-custom-cursor [contenteditable="true"] {
+  cursor: text !important;
+}
+
+.cursor-root {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  --ring-s: 1;
+  --press: 1;
+}
+
+.cursor-root[data-visible="1"] {
+  opacity: 1;
+}
+
+.cursor-pos {
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform;
+}
+
+.cursor-dot {
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  border-radius: 9999px;
+  background: var(--accent-bright);
+  box-shadow: 0 0 0 2px rgba(7, 11, 20, 0.8);
+  transition:
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.25s ease,
+    opacity 0.2s ease;
+}
+
+.cursor-ring {
+  width: 36px;
+  height: 36px;
+  margin: -18px 0 0 -18px;
+  border-radius: 9999px;
+  border: calc(1.5px / var(--ring-s)) solid rgba(52, 211, 153, 0.55);
+  transform: scale(calc(var(--ring-s) * var(--press)));
+  transition:
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    border-width 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease,
+    background-color 0.25s ease,
+    opacity 0.2s ease;
+}
+
+.cursor-label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translate(-50%, -50%) scale(0.6);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #04120c;
+  opacity: 0;
+  transition:
+    opacity 0.2s ease,
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cursor-root[data-down="1"] {
+  --press: 0.82;
+}
+
+.cursor-root[data-mode="link"] {
+  --ring-s: 1.55;
+}
+.cursor-root[data-mode="link"] .cursor-ring {
+  border-color: rgba(251, 191, 36, 0.85);
+}
+.cursor-root[data-mode="link"] .cursor-dot {
+  transform: scale(0.55);
+  background: var(--gold-soft);
+}
+
+.cursor-root[data-mode="view"] {
+  --ring-s: 2.15;
+}
+.cursor-root[data-mode="view"] .cursor-ring {
+  background: var(--accent-bright);
+  border-color: transparent;
+}
+.cursor-root[data-mode="view"] .cursor-label {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+.cursor-root[data-mode="view"] .cursor-dot {
+  transform: scale(0);
+}
+
+.cursor-root[data-mode="lens"] {
+  --ring-s: var(--cursor-lens, 5);
+}
+.cursor-root[data-mode="lens"] .cursor-ring {
+  border-color: rgba(52, 211, 153, 0.4);
+}
+
+.cursor-root[data-mode="text"] .cursor-ring,
+.cursor-root[data-mode="text"] .cursor-dot {
+  opacity: 0;
+}
+
+/* ------------------------------------------------------------------ */
+/* Pointer light on cards and the footer wordmark (spotlight-tracker) */
+/* ------------------------------------------------------------------ */
+[data-spot="card"] {
+  position: relative;
+  isolation: isolate;
+}
+
+[data-spot="card"]::before,
+[data-spot="card"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: var(--spot-o, 0);
+  transition: opacity 0.45s ease;
+}
+
+/* Soft surface light, under the card content */
+[data-spot="card"]::before {
+  z-index: -1;
+  background: radial-gradient(
+    560px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(52, 211, 153, 0.12),
+    rgba(52, 211, 153, 0.04) 30%,
+    transparent 55%
+  );
+}
+
+/* Brighter rim, a 1px ring that follows the pointer along the edge */
+[data-spot="card"]::after {
+  z-index: 2;
+  padding: 1px;
+  background: radial-gradient(
+    380px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(110, 231, 183, 0.9),
+    rgba(245, 158, 11, 0.35) 38%,
+    transparent 65%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+/* Quiet monochrome hover light reserved for minimalist project cards */
+[data-spot="card-quiet"] {
+  position: relative;
+  isolation: isolate;
+}
+
+[data-spot="card-quiet"]::before,
+[data-spot="card-quiet"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: var(--spot-o, 0);
+  transition: opacity 0.45s ease;
+}
+
+[data-spot="card-quiet"]::before {
+  z-index: -1;
+  background: radial-gradient(
+    500px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(255, 255, 255, 0.03),
+    transparent 58%
+  );
+}
+
+[data-spot="card-quiet"]::after {
+  z-index: 2;
+  padding: 1px;
+  background: radial-gradient(
+    340px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(255, 255, 255, 0.22),
+    rgba(255, 255, 255, 0.06) 40%,
+    transparent 65%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+.wordmark-spot__light {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #10b981, #34d399 45%, #f59e0b);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-mask-image: radial-gradient(
+    300px circle at var(--spot-x, -999px) var(--spot-y, -999px),
+    #000 0%,
+    rgba(0, 0, 0, 0.45) 40%,
+    transparent 70%
+  );
+  mask-image: radial-gradient(
+    300px circle at var(--spot-x, -999px) var(--spot-y, -999px),
+    #000 0%,
+    rgba(0, 0, 0, 0.45) 40%,
+    transparent 70%
+  );
+  opacity: var(--spot-o, 0);
+  transition: opacity 0.5s ease;
+}
+
+/* ------------------------------------------------------------------ */
+/* Masked word reveal (reveal-text.tsx)                               */
+/* ------------------------------------------------------------------ */
+.reveal-word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+
+/* ------------------------------------------------------------------ */
+/* Portrait field (portrait-field.tsx). JS sets data-phase and the    */
+/* --wipe / --lx / --ly / --lr variables; CSS owns every visual state.*/
+/* ------------------------------------------------------------------ */
+.portrait-field {
+  --lx: -999px;
+  --ly: -999px;
+  --lr: 0px;
+  --wipe: 0;
+}
+
+/* Soft studio backlight behind head and shoulders */
+.portrait-field__backlight {
+  position: absolute;
+  inset: -4% -20% 8%;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 44% 40% at 50% 30%,
+    rgba(16, 185, 129, 0.26),
+    rgba(16, 185, 129, 0.08) 52%,
+    transparent 74%
+  );
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+
+.portrait-field[data-phase="assemble"] .portrait-field__backlight,
+.portrait-field[data-phase="resolve"] .portrait-field__backlight,
+.portrait-field[data-phase="photo"] .portrait-field__backlight,
+.portrait-field[data-phase="dots"] .portrait-field__backlight {
+  opacity: 1;
+}
+
+.portrait-field__dots {
+  position: absolute;
+  top: -140px;
+  left: -140px;
+  display: block;
+  pointer-events: none;
+}
+
+.portrait-field__photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  opacity: 0;
+}
+
+/* Resolve: the photo wipes in from the head down while the dots fade out */
+.portrait-field[data-phase="resolve"] .portrait-field__photo {
+  opacity: 1;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 calc(var(--wipe) * 130% - 30%),
+    transparent calc(var(--wipe) * 130%)
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    #000 calc(var(--wipe) * 130% - 30%),
+    transparent calc(var(--wipe) * 130%)
+  );
+}
+
+.portrait-field[data-phase="resolve"] .portrait-field__dots {
+  opacity: calc(1 - var(--wipe));
+}
+
+/* Photo: a lens hole follows the mouse and shows the data-dot face inside it */
+.portrait-field[data-phase="photo"] .portrait-field__photo {
+  opacity: 1;
+  -webkit-mask-image: radial-gradient(
+    circle var(--lr) at var(--lx) var(--ly),
+    transparent calc(var(--lr) - 1px),
+    #000 calc(var(--lr) + 1px)
+  );
+  mask-image: radial-gradient(
+    circle var(--lr) at var(--lx) var(--ly),
+    transparent calc(var(--lr) - 1px),
+    #000 calc(var(--lr) + 1px)
+  );
+}
+
+.portrait-field[data-phase="photo"] .portrait-field__dots {
+  -webkit-mask-image: radial-gradient(
+    circle var(--lr) at calc(var(--lx) + 140px) calc(var(--ly) + 140px),
+    #000 calc(var(--lr) - 1px),
+    transparent calc(var(--lr) + 1px)
+  );
+  mask-image: radial-gradient(
+    circle var(--lr) at calc(var(--lx) + 140px) calc(var(--ly) + 140px),
+    #000 calc(var(--lr) - 1px),
+    transparent calc(var(--lr) + 1px)
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Particle intro overlay (intro-particles.tsx)                       */
+/* ------------------------------------------------------------------ */
+.intro-particles {
+  background: var(--canvas);
+  animation: intro-particles-failsafe 0.3s linear 4s forwards;
+}
+
+.intro-particles[data-fading="1"] {
+  background: transparent;
+  pointer-events: none;
+}
+
+.intro-particles[data-fading="1"] .intro-particles__skip {
+  opacity: 0;
+  pointer-events: none;
+}
+
+html[data-intro-seen="1"] .intro-particles {
+  display: none;
+}
+
+@keyframes intro-particles-failsafe {
+  to {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .nav-roll > span {
+    transition: none;
+  }
+  .intro-particles {
+    display: none;
+  }
+  /* Scroll-linked effects rest in place; !important also beats server-rendered inline styles. */
+  .content-sheet {
+    clip-path: none !important;
+  }
+  .hero-recede {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
