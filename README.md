@@ -6,7 +6,7 @@ Personal portfolio of **Dzaky Saswitra** — Statistics Undergraduate at Univers
 
 ## Highlights
 - **Interactive Particle Intro & Halftone Portrait Hero** with SVG path-drawing wordmark and pointer lens.
-- **Selected Works Showcase** featuring 7 verified competition dashboards, GIS web apps, and zero-leakage credit/clinical ML pipelines with deep-linked Case Study modals and live embeds.
+- **Selected Works Showcase** featuring 8 verified competition dashboards, GIS web apps, and zero-leakage credit/clinical ML pipelines with deep-linked Case Study modals and live embeds.
 - **Interactive Merton (1974) Credit Risk & VaR Lab** grounded in the TLKM01CCN1 corporate bond study.
 - **Bilingual (`EN` / `ID`)**, **Command Palette (`Ctrl K` / `⌘K`)**, verified certificate lightbox, and full `prefers-reduced-motion` accessibility.
 

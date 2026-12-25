@@ -178,7 +178,7 @@ export const UI_COPY = {
   },
   sections: {
     projects: {
-      kicker: { en: "SELECTED WORKS · 7 VERIFIED BUILDS", id: "KARYA PILIHAN · 7 PROYEK TERVERIFIKASI" },
+      kicker: { en: "SELECTED WORKS · 8 VERIFIED BUILDS", id: "KARYA PILIHAN · 8 PROYEK TERVERIFIKASI" },
       title: { en: "Models & live dashboards", id: "Model & dashboard interaktif" },
       lead: {
         en: "Every build pairs statistical rigor with measurable outputs—from national competition dashboards to zero-leakage credit risk engines.",
@@ -501,6 +501,113 @@ export const PROJECTS: ProjectItem[] = [
       takeaway: {
         en: "Concentrating air-quality remediation on the top 6 epicenter zones captures nearly four-fifths of severe respiratory health burden.",
         id: "Memfokuskan intervensi kualitas udara pada 6 zona episentrum utama menjawab hampir empat per lima beban rawat inap pernapasan.",
+      },
+    },
+  },
+  {
+    id: "napasnusa",
+    categories: ["dashboards", "policy-health"],
+    year: "2026",
+    event: {
+      en: "AI & Coding Dashboard Challenge 2026 · FST UIN Raden Intan Lampung",
+      id: "AI & Coding Dashboard Challenge 2026 · FST UIN Raden Intan Lampung",
+    },
+    badge: { en: "Live Web App", id: "Aplikasi Web Live" },
+    badgeTone: "emerald",
+    title: "NapasNusa",
+    subtitle: {
+      en: "38-Province Air Exposure Radar & Clean-Air Transition Simulator",
+      id: "Radar Paparan Polusi Udara 38 Provinsi & Simulator Transisi Udara Bersih",
+    },
+    summary: {
+      en: "Interactive React, ECharts & GSAP environmental command center combining 54,340 daily CAMS/ERA5 records across all 38 Indonesian provincial capitals (2023–2026) with BPS demographics and KLH IKU archives. Features landmark PM2.5 haze rendering, a WHO Clean-Sky comparator, 4-cluster PCA typology, HC3/Ridge driver modeling, and a 7-step interactive story mode.",
+      id: "Command center lingkungan interaktif berbasis React, ECharts & GSAP yang menggabungkan 54.340 observasi harian CAMS/ERA5 pada 38 ibu kota provinsi Indonesia (2023–2026) dengan data BPS dan arsip IKU KLH/BPLH. Dilengkapi efek kabut PM2.5 pada 38 ikon kota, pembanding langit bersih WHO, tipologi 4 klaster PCA, regresi HC3/Ridge, serta mode cerita 7 langkah.",
+    },
+    metrics: [
+      { value: "54,340", label: { en: "Daily Records (38 Prov)", id: "Observasi Harian (38 Prov)" } },
+      { value: "70.4%", label: { en: "Pop > PP 22 (198.1M)", id: "Penduduk > PP 22 (198,1 Jt)" } },
+      { value: "78.2%", label: { en: "PM2.5 OLS HC3 R²", id: "R² OLS HC3 PM2.5" } },
+    ],
+    methods: [
+      "React & TypeScript",
+      "Apache ECharts & GSAP",
+      "K-Means & 2D PCA (88.0%)",
+      "OLS HC3 & Ridge LOOCV",
+      "CAMS / BPS / KLH Pipeline",
+    ],
+    coverImage: "/projects/napasnusa-overview.png",
+    gallery: [
+      {
+        src: "/projects/napasnusa-overview.png",
+        caption: {
+          en: "38-province exposure map with population-weighted PM2.5 KPIs (27.33 µg/m³), dynamic 2023–2026 timeline, and live Monas PM2.5 haze comparator.",
+          id: "Peta paparan 38 provinsi dengan KPI PM2.5 tertimbang penduduk (27,33 µg/m³), lini masa 2023–2026, dan panel kabut Monas interaktif.",
+        },
+      },
+      {
+        src: "/projects/napasnusa-analytics.png",
+        caption: {
+          en: "4-cluster provincial typology via 2D PCA (88.0% variance) alongside HC3-robust OLS & Ridge regression driver diagnostics (R² = 78.2%, max VIF = 4.28).",
+          id: "Tipologi 4 klaster provinsi berbasis PCA 2D (88,0% varians) bersama diagnostik faktor pemicu regresi OLS HC3 & Ridge (R² = 78,2%, VIF maks. 4,28).",
+        },
+      },
+    ],
+    liveUrl: "https://napasnusa.vercel.app",
+    liveLabel: { en: "Open Live Dashboard", id: "Buka Dashboard Live" },
+    embedUrl: "https://napasnusa.vercel.app",
+    repoStatus: { en: "Private competition repo", id: "Repo kompetisi privat" },
+    caseStudy: {
+      problem: {
+        en: "Simple national PM2.5 averages (14.75 µg/m³) severely understate real human exposure in Indonesia: population-weighted PM2.5 reaches 27.33 µg/m³ (1.82× PP 22/2021), leaving 198.13 million residents across 10 provinces breathing air above national annual limits.",
+        id: "Rata-rata PM2.5 nasional sederhana (14,75 µg/m³) menyamarkan paparan nyata penduduk Indonesia: PM2.5 tertimbang penduduk mencapai 27,33 µg/m³ (1,82× batas PP 22/2021), membuat 198,13 juta jiwa di 10 provinsi terpapar di atas ambang tahunan nasional.",
+      },
+      pipeline: [
+        {
+          step: "01",
+          title: { en: "Multi-Source Official Ingestion", id: "Integrasi Data Resmi Multi-Sumber" },
+          detail: {
+            en: "Built a 6-script Python pipeline fusing 54,340 zero-missing daily CAMS/ERA5 observations (Jan 2023 – Nov 2026, 47 complete months) with BPS 2024/2025 population & 172.9M vehicle statistics and KLH/BPLH 2025 IKU archives.",
+            id: "Membangun 6 skrip pipeline Python yang memadukan 54.340 observasi harian CAMS/ERA5 tanpa nilai kosong (Jan 2023 – Nov 2026, 47 bulan penuh) dengan data BPS (281,6 juta jiwa & 172,9 juta kendaraan) serta arsip IKU KLH/BPLH 2025.",
+          },
+        },
+        {
+          step: "02",
+          title: { en: "K-Means Typology & Robust Drivers", id: "Tipologi K-Means & Model Faktor Pemicu" },
+          detail: {
+            en: "Segmented all 38 provinces into 4 policy archetypes (ARI = 1.000, 2D PCA = 88.0% variance) and estimated HC3-robust OLS models (PM2.5 R² = 78.2%, Ridge LOOCV = 70.39%, max VIF = 4.28; NO₂ R² = 66.7%).",
+            id: "Mengelompokkan 38 provinsi menjadi 4 tipologi kebijakan (ARI = 1,000; PCA 2D = 88,0% varians) dan mengestimasi model OLS HC3 (PM2.5 R² = 78,2%, Ridge LOOCV = 70,39%, VIF maks. 4,28; NO₂ R² = 66,7%).",
+          },
+        },
+        {
+          step: "03",
+          title: { en: "Cross-Source Audit & Haze Detection", id: "Validasi Lintas Sumber & Deteksi Karhutla" },
+          detail: {
+            en: "Cross-checked satellite CAMS SO₂/NO₂ against KLH IKU (r = -0.908 / -0.722) and quantified the Aug–Oct 2026 Central Kalimantan haze episode (16.77× baseline, 1,228.4 µg/m³ peak day, 59 Hazardous ISPU days).",
+            id: "Memvalidasi CAMS SO₂/NO₂ terhadap IKU KLH (r = -0,908 / -0,722) serta mengkuantifikasi episode kabut asap Kalimantan Tengah Agu–Okt 2026 (16,77× baseline, puncak 1.228,4 µg/m³, 59 hari ISPU Berbahaya).",
+          },
+        },
+        {
+          step: "04",
+          title: { en: "Interactive Glass UI & Test Suite", id: "Antarmuka Interaktif & Uji Otomatis" },
+          detail: {
+            en: "Shipped a React 18 + ECharts + GSAP web app with 38 landmark backdrops, WHO Clean-Sky slider, animated RankRace, 1,430-day ISPU calendar, 7-step Story Mode, and 38 passing Vitest unit tests.",
+            id: "Merilis aplikasi web React 18 + ECharts + GSAP dengan 38 foto ikon kota, slider Langit Bersih WHO, RankRace animasi, kalender ISPU 1.430 hari, Mode Cerita 7 langkah, dan 38 unit test Vitest.",
+          },
+        },
+      ],
+      impact: [
+        {
+          en: "Revealed that Clusters A + B (just 7 densely populated provinces) concentrate 172.5M people (61.3% of Indonesia) in high-exposure corridors.",
+          id: "Mengungkap bahwa Klaster A + B (hanya 7 provinsi padat penduduk) memusatkan 172,5 juta jiwa (61,3% penduduk Indonesia) pada koridor paparan tinggi.",
+        },
+        {
+          en: "Equipped policy users with a province-level reduction simulator showing exact cut targets (e.g., -20.4% minimum reduction for Bandar Lampung to meet PP 22/2021).",
+          id: "Menyediakan simulator transisi per provinsi dengan target penurunan terukur (mis. minimal -20,4% untuk Bandar Lampung agar memenuhi PP 22/2021).",
+        },
+      ],
+      takeaway: {
+        en: "Weighting air pollution by population shifts policy urgency from sparse simple averages to the dense megapolitan corridors where over 70% of citizens live above national standards.",
+        id: "Pembobotan polusi udara menurut jumlah penduduk mengubah prioritas kebijakan dari rata-rata datar menuju koridor megapolitan tempat lebih dari 70% warga hidup di atas ambang nasional.",
       },
     },
   },
@@ -1271,6 +1378,15 @@ export const AWARD_GROUPS: AwardYearGroup[] = [
       },
       {
         title: {
+          en: "Competitor — AI & Coding Dashboard Challenge 2026",
+          id: "Peserta — AI & Coding Dashboard Challenge 2026",
+        },
+        issuer: "FST UIN Raden Intan Lampung",
+        date: { en: "Dec 2026", id: "Des 2026" },
+        note: { en: "NapasNusa · 38-Province Air Exposure Radar", id: "NapasNusa · Radar Paparan Udara 38 Provinsi" },
+      },
+      {
+        title: {
           en: "Competitor — Data Science Competition (DSC LOGIKA UI 2026)",
           id: "Peserta — Data Science Competition (DSC LOGIKA UI 2026)",
         },
@@ -1477,8 +1593,8 @@ export const SKILL_GROUPS: SkillGroup[] = [
       {
         name: "React, TypeScript & Apache ECharts",
         evidence: {
-          en: "Roots to Clarity (3rd Place Gelar Rasa 2026)",
-          id: "Roots to Clarity (Juara 3 Gelar Rasa 2026)",
+          en: "Roots to Clarity (Gelar Rasa) & NapasNusa (38 Prov)",
+          id: "Roots to Clarity (Gelar Rasa) & NapasNusa (38 Prov)",
         },
         evidenceProjectId: "roots-to-clarity",
       },
